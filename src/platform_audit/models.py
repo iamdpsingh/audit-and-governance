@@ -56,7 +56,9 @@ class Event(Fact):
     decision: Literal["proposed", "approved", "rejected", "superseded"] | None = None
     rationale: Annotated[str, StringConstraints(min_length=1, max_length=2048)] | None = None
     source_digest: Digest | None = None
-    code_commit: Annotated[str, StringConstraints(pattern=r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")] | None = None
+    code_commit: (
+        Annotated[str, StringConstraints(pattern=r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")] | None
+    ) = None
 
     @field_validator("occurred_at")
     @classmethod
